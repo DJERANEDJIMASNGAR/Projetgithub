@@ -27,14 +27,17 @@ function creerElementTache(tache, index) {
     li.className = 'tache';
     if (tache.complete) li.classList.add('complete');
 
+    // Le texte de la tâche est ajouté avec textContent (et non innerHTML)
+    // pour empêcher l'injection de code HTML ou JavaScript (faille XSS).
     li.innerHTML = `
-        <span>${tache.texte}</span>
+        <span></span>
         <div class="boutons-tache">
             <button class="bouton-completer">✓</button>
             <button class="bouton-modifier">Modifier</button>
             <button class="bouton-supprimer">Supprimer</button>
         </div>
     `;
+    li.querySelector('span').textContent = tache.texte;
 
     li.dataset.index = index;
 
@@ -140,5 +143,3 @@ inputRecherche.addEventListener('input', afficherTaches);
 // INITIALISATION
 chargerTaches();
 afficherTaches();
-
-
